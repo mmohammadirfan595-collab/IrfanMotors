@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">عرفان موٹرز</string>
+    <string name="services">سروسز</string>
+    <string name="ai_chat">ائی ائی چیٹ</string>
+    <string name="contact_us">ہمسے رابطہ کریں</string>
+    <string name="mechanical">مکینکل کام</string>
+    <string name="electrical">الیکٹریکل</string>
+    <string name="plumbing">پلمبنگ</string>
+    <string name="painting">پینٹنگ</string>
+    <string name="whatsapp">واٹس ایپ</string>
+    <string name="call">کال کریں</string>
+    <string name="back">واپس</string>
+</resources>

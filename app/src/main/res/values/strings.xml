@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Irfan Motors</string>
+    <string name="services">Services</string>
+    <string name="ai_chat">AI Chat</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="mechanical">Mechanical Work</string>
+    <string name="electrical">Electrical</string>
+    <string name="plumbing">Plumbing</string>
+    <string name="painting">Painting</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="call">Call</string>
+    <string name="back">Back</string>
+</resources>
