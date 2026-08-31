@@ -3,12 +3,10 @@ package com.irfanmotors.app
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.speech.RecognizerIntent
 import android.speech.tts.TextToSpeech
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -52,7 +50,7 @@ fun IrfanMotorsApp() {
     }
 
     when (currentScreen) {
-        "home" -> HomeScreen(onNavigate = { currentScreen = it }, selectedLanguage, tts)
+        "home" -> HomeScreen(onNavigate = { currentScreen = it }, onLanguageChange = { selectedLanguage = it }, selectedLanguage, tts)
         "services" -> ServicesScreen(onNavigate = { currentScreen = it }, selectedLanguage, tts)
         "ai_chat" -> AIChatScreen(onNavigate = { currentScreen = it }, selectedLanguage, tts)
         "contact" -> ContactScreen(onNavigate = { currentScreen = it }, selectedLanguage)
@@ -60,7 +58,7 @@ fun IrfanMotorsApp() {
 }
 
 @Composable
-fun HomeScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpeech?) {
+fun HomeScreen(onNavigate: (String) -> Unit, onLanguageChange: (String) -> Unit, language: String, tts: TextToSpeech?) {
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -69,6 +67,34 @@ fun HomeScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpeech
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // Language Toggle
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(bottom = 20.dp),
+            horizontalArrangement = Arrangement.End
+        ) {
+            Button(
+                onClick = { onLanguageChange("en") },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (language == "en") Color(0xFF1E40AF) else Color.LightGray
+                ),
+                modifier = Modifier.height(36.dp)
+            ) {
+                Text("EN")
+            }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(
+                onClick = { onLanguageChange("ur") },
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = if (language == "ur") Color(0xFF1E40AF) else Color.LightGray
+                ),
+                modifier = Modifier.height(36.dp)
+            ) {
+                Text("اردو")
+            }
+        }
+
         Spacer(modifier = Modifier.height(20.dp))
 
         // Logo
@@ -115,7 +141,7 @@ fun HomeScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpeech
 
         // AI Chat Button
         ServiceButton(
-            title = if (language == "ur") "ائی ائی چیٹ" else "AI Chat",
+            title = if (language == "ur") "اے ائی چیٹ" else "AI Chat",
             icon = Icons.Default.Message,
             onClick = { onNavigate("ai_chat") }
         )
@@ -154,13 +180,37 @@ fun ServiceButton(title: String, icon: androidx.compose.material.icons.materialI
 
 @Composable
 fun ServicesScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpeech?) {
-    val services = listOf(
-        if (language == "ur") "مکینکل کام" else "Mechanical Work",
-        if (language == "ur") "الیکٹریکل" else "Electrical",
-        if (language == "ur") "پلمبنگ" else "Plumbing",
-        if (language == "ur") "پینٹنگ" else "Painting",
-        if (language == "ur") "دوہری سروس" else "Double Services"
-    )
+    val services = if (language == "ur") {
+        listOf(
+            "موٹر کی سروس",
+            "انجن کی مرمت",
+            "برک سروس",
+            "ٹائر اور ہوڑ",
+            "الیکٹریکل سروس",
+            "پینٹنگ",
+            "کاریں سے موازنہ",
+            "دوہری سروس",
+            "لیتھ ورک",
+            "بیٹری سروس",
+            "ٹیسٹنگ اور ڈائگنوسس",
+            "ٹرانسمیشن سروس"
+        )
+    } else {
+        listOf(
+            "Engine Service",
+            "Brake Service",
+            "Tire & Wheel",
+            "Electrical Work",
+            "Painting",
+            "Oil Change",
+            "Battery Service",
+            "Transmission Service",
+            "Suspension Repair",
+            "Car Washing",
+            "Testing & Diagnosis",
+            "Air Conditioning Service"
+        )
+    }
 
     Column(
         modifier = Modifier
@@ -239,16 +289,24 @@ fun AIChatScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpee
     val aiResponses = mapOf(
         "en" to mapOf(
             "hello" to "Hello! Welcome to Irfan Motors. How can I help you today?",
-            "services" to "We offer Mechanical, Electrical, Plumbing, and Painting services.",
+            "services" to "We offer Engine Service, Brake Service, Tire & Wheel, Electrical Work, Painting, Oil Change, Battery Service, Transmission Service, Suspension Repair, and more!",
             "contact" to "You can call us at 03232545968 or message us on WhatsApp.",
-            "price" to "Please contact us for pricing details.",
+            "price" to "Please contact us for pricing details on specific services.",
+            "hours" to "We are available 7 days a week for your service needs.",
+            "brake" to "We provide professional brake service including pads replacement and fluid check.",
+            "tire" to "We offer tire replacement, wheel alignment, and wheel balancing services.",
+            "engine" to "Engine service includes oil change, filter replacement, and complete engine checkup.",
             "default" to "Thank you for your message. How else can I help?"
         ),
         "ur" to mapOf(
             "السلام" to "السلام علیکم! عرفان موٹرز میں خوش آمدید۔ میں آپ کی کیسے مدد کر سکتا ہوں؟",
-            "سروس" to "ہم مکینکل، الیکٹریکل، پلمبنگ اور پینٹنگ سروسز دیتے ہیں۔",
-            "رابطہ" to "آپ ہمیں 03232545968 پر کال کر سکتے ہیں یا واٹس ایپ پر پیغام بھیج سکتے ہیں۔",
-            "قیمت" to "براہ کرم قیمت کی تفصیلات کے لیے ہم سے رابطہ کریں۔",
+            "سروس" to "ہم انجن کی سروس، برک سروس، ٹائر اور ہوڑ، الیکٹریکل کام، پینٹنگ، اور بہت کچھ دیتے ہیں!",
+            "رابطہ" to "آپ ہمیں 03232545968 پر کال کر سکتے ہیں یا WhatsApp پر پیغام بھیج سکتے ہیں۔",
+            "قیمت" to "براہ کرم مخصوص سروسز کی قیمت کے لیے ہم سے رابطہ کریں۔",
+            "وقت" to "ہم آپ کی سروس کی ضروریات کے لیے ہفتہ میں 7 دن دستیاب ہیں۔",
+            "برک" to "ہم پروفیشنل برک سروس فراہم کرتے ہیں جس میں پیڈز کی تبدیلی اور فلوڈ چیک شامل ہے۔",
+            "ٹائر" to "ہم ٹائر کی تبدیلی، وہیل الائنمنٹ، اور وہیل بیلنسنگ کی سروسز دیتے ہیں۔",
+            "انجن" to "انجن کی سروس میں آئل تبدیلی، فلٹر کی تبدیلی، اور مکمل انجن چیک اپ شامل ہے۔",
             "ڈیفالٹ" to "آپ کے پیغام کے لیے شکریہ۔ میں اور کیسے مدد کر سکتا ہوں؟"
         )
     )
@@ -274,7 +332,7 @@ fun AIChatScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpee
                 Text(if (language == "ur") "واپس" else "Back", color = Color(0xFF1E40AF))
             }
             Text(
-                text = if (language == "ur") "ائی ائی چیٹ" else "AI Chat",
+                text = if (language == "ur") "اے ائی چیٹ" else "AI Chat",
                 color = Color.White,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold
@@ -323,8 +381,8 @@ fun AIChatScreen(onNavigate: (String) -> Unit, language: String, tts: TextToSpee
                 onClick = {
                     if (userInput.isNotEmpty()) {
                         chatMessages = chatMessages + ("User" to userInput)
-                        val response = aiResponses[language]?.get(userInput.lowercase()) 
-                            ?: aiResponses[language]?.get("default") 
+                        val response = aiResponses[language]?.get(userInput.lowercase())
+                            ?: aiResponses[language]?.get("default")
                             ?: "Thank you!"
                         chatMessages = chatMessages + ("AI" to response)
                         userInput = ""
